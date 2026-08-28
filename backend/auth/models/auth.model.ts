@@ -5,7 +5,7 @@ export interface IAuth {
     user_id: string;
     name: string;
     email: string;
-    password_hash: string;
+    password_hash: string | null;
     phonenumber: string;
     otp: string;
     otp_expires_at: Date;
@@ -22,7 +22,7 @@ export class AuthModel {
         user_id: string,
         name: string,
         email: string,
-        password_hash: string,
+        password_hash: string | null = null,
         phonenumber: string
     ):Promise<boolean> {
         const [row] = await pool.execute<ResultSetHeader>(
